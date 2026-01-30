@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+@theme {
+  --color-lantern-yellow: #FFD93D;
+  --color-lantern-orange: #FF6B35;
+  --color-lantern-pink: #FF69B4;
+  --color-lantern-purple: #9B59B6;
+  --color-lantern-blue: #3498DB;
+  --color-lantern-green: #2ECC71;
+}
+
+:root {
+  --background: #0a0a0a;
+  --foreground: #ededed;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+/* OnchainKit overrides for dark theme */
+.ock-container {
+  --ock-bg-default: #1a1a1a;
+  --ock-bg-default-hover: #2a2a2a;
+  --ock-bg-default-active: #3a3a3a;
+  --ock-text-primary: #ffffff;
+  --ock-text-secondary: #a0a0a0;
+  --ock-border-default: #333333;
+}
+
+/* Lantern glow effect */
+.lantern-glow {
+  filter: drop-shadow(0 0 20px rgba(255, 217, 61, 0.5));
+}
+
+/* Button styles */
+.btn-primary {
+  background: linear-gradient(to right, var(--color-lantern-orange), var(--color-lantern-yellow));
+  color: black;
+  font-weight: bold;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.75rem;
+  transition: all 0.3s;
+}
+
+.btn-primary:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 15px -3px rgba(255, 217, 61, 0.3);
+}
+
+.btn-secondary {
+  background-color: #1f2937;
+  color: white;
+  font-weight: 600;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  border: 1px solid #374151;
+  transition: all 0.3s;
+}
+
+.btn-secondary:hover {
+  background-color: #374151;
+}
+
+/* Card styles */
+.card {
+  background-color: #111827;
+  border: 1px solid #1f2937;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  transition: all 0.3s;
+}
+
+.card:hover {
+  border-color: #374151;
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(to right, var(--color-lantern-yellow), var(--color-lantern-orange), var(--color-lantern-pink));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Animation keyframes */
+@keyframes glow {
+  0% { filter: brightness(1); }
+  100% { filter: brightness(1.3); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-glow {
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
